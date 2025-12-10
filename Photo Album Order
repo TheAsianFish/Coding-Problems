@@ -1,0 +1,49 @@
+from typing import List, Tuple, Dict, Set
+from collections import defaultdict, Counter
+import math
+
+def route(photos: List[List[str]]) -> List[str]:
+    result = []
+    freq = {}
+    my_map = {}
+
+    for i in range(len(photos)):
+        first = photos[i][0]
+        second = photos[i][1]
+
+        if first not in my_map:
+            my_map[first] = []
+            freq[first] = 0
+
+        if second not in my_map:
+            my_map[second] = []
+            freq[second] = 0
+        
+        my_map[first].append(second)
+        my_map[second].append(first)
+        freq[first] += 1
+        freq[second] += 1
+    
+    curr = min(freq, key=freq.get)
+    seen = set()
+    seen.add(curr)
+    result.append(curr)
+    while len(seen) < len(freq):
+        photoList = my_map[curr]
+        for photo in photoList:
+            if photo not in seen:
+                seen.add(photo)
+                result.append(photo)
+                curr = photo
+                break
+    return result
+
+
+def main():
+    photos = [["1", "5"], ["2", "4"], ["4", "3"], ["2", "5"]]
+    result = route(photos)
+    print(result)
+
+
+if __name__ == "__main__":
+    main()
